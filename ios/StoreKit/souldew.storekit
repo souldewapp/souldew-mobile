@@ -1,0 +1,91 @@
+{
+  "identifier" : "6E3F1C2A-5B7D-4E19-9A0C-3D2B1F4E8A71",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6700000000",
+    "_developerTeamID" : "",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "de_DE",
+    "_storefront" : "DEU",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21600001",
+      "localizations" : [
+
+      ],
+      "name" : "souldew+",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6700000001",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Themes, banners, frames, nameplates and your handheld in 3D",
+              "displayName" : "souldew+",
+              "locale" : "de_DE"
+            }
+          ],
+          "productID" : "app.souldew.plus.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "souldew+ monthly (placeholder)",
+          "subscriptionGroupID" : "21600001",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "44.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6700000002",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Themes, banners, frames, nameplates and your handheld in 3D",
+              "displayName" : "souldew+ (Jahr)",
+              "locale" : "de_DE"
+            }
+          ],
+          "productID" : "app.souldew.plus.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "souldew+ yearly (placeholder)",
+          "subscriptionGroupID" : "21600001",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

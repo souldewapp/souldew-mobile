@@ -1,0 +1,27 @@
+# sources fetched for the core builds, build outputs
+_ref/
+build/
+ios/Cores/
+ios/Link/souldewdeps.xcframework/
+ios/souldew.xcodeproj/xcuserdata/
+ios/souldew.xcodeproj/project.xcworkspace/xcuserdata/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+android/app/src/main/jniLibs/
+# never: games, saves, states
+*.gb
+*.gbc
+*.gba
+*.nds
+*.sav
+*.state
+*.srm
+.DS_Store
+screenshots/
+# randomizer: UPR source download and build products (the built web/rando/upr.js is committed)
+randomizer/_upr/
+randomizer/build/
+randomizer/.gradle/

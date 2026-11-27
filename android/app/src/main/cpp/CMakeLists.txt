@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22)
+project(sdhost C)
+add_library(sdhost SHARED ../../../../../core/sdhost.c ../../../../../core/jni/sdjni.c)
+target_include_directories(sdhost PRIVATE ../../../../../core)
+target_compile_options(sdhost PRIVATE -O2 -Wall)
+target_link_libraries(sdhost dl log aaudio m)

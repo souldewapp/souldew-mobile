@@ -1,0 +1,55 @@
+{
+  "fill": {
+    "automatic-gradient": "display-p3:0.30,0.30,0.32,1.0"
+  },
+  "groups": [
+    {
+      "name": "Link",
+      "layers": [
+        {
+          "name": "link-blue",
+          "image-name": "link-blue.svg",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.4
+      },
+      "specular": true,
+      "lighting": "combined"
+    },
+    {
+      "name": "Rings",
+      "layers": [
+        {
+          "name": "ring-pink",
+          "image-name": "ring-pink.svg",
+          "glass": true
+        },
+        {
+          "name": "ring-blue",
+          "image-name": "ring-blue.svg",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.4
+      },
+      "specular": true,
+      "lighting": "individual"
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

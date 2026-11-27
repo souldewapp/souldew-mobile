@@ -1,0 +1,125 @@
+# XcodeGen spec (brew install xcodegen; `xcodegen` in ios/ writes souldew.xcodeproj)
+name: souldew
+options:
+  bundleIdPrefix: app.souldew
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    # simulator: ad-hoc; a device build signs with your Apple ID's team (xcodebuild … DEVELOPMENT_TEAM=<team id>)
+    CODE_SIGN_IDENTITY: "Apple Development"
+    "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_BITCODE: NO
+targets:
+  souldew:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: ../core/sdhost.c
+        # (the per-frame pixel conversion and RAM delta: -O3 lets clang vectorize them; the app's Swift stays -Os)
+        compilerFlags: "-O3"
+      - path: ../core/sdhost.h
+      # link sessions (trades, battles): the desktop's link host in the app – its sources unchanged (core/link/native,
+      # scripts/sync-desktop.mjs), its IPC replaced by calls (core/link/hostio_inproc.c), compiled with exactly the
+      # flags and definitions the desktop builds it with (scripts/build-link.sh → build/link/cflags-*.txt): every peer
+      # must compute the same consoles
+      - path: ../core/sdlink.c
+        compilerFlags: "-O2"
+      - path: ../core/sdlink.h
+      - path: ../core/sdhost_ext.h
+      - path: ../core/link/hostio_inproc.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: ../core/link/u_linkhost.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: ../core/link/native/link-host/seats.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: ../core/link/native/link-host/session.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: ../core/link/native/link-host/avout.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: ../core/link/native/link-host/backend_mgba.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: ../core/link/native/link-host/backend_sameboy.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: ../core/link/native/link-host/backend_melonds.cpp
+        compilerFlags: "-O2 -std=c++17 -Wno-unused-function -DARCHITECTURE_ARM64=1 -I$(SRCROOT)/../build/link/include/melonds"
+      - path: ../core/link/native/common/ramstream.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: ../core/link/native/common/ffaudio.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: ../core/link/native/common/cadence.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: ../core/link/native/common/depth.c
+        compilerFlags: "-O2 -std=gnu11 -Wno-unused-function -DBUILD_STATIC -DENABLE_DIRECTORIES -DENABLE_VFS -DENABLE_VFS_FD -DHAVE_FREELOCALE -DHAVE_FUTIMENS -DHAVE_FUTIMES -DHAVE_LOCALE -DHAVE_LOCALTIME_R -DHAVE_NEWLOCALE -DHAVE_PTHREAD_CREATE -DHAVE_PTHREAD_SETNAME_NP -DHAVE_REALPATH -DHAVE_SETLOCALE -DHAVE_SNPRINTF_L -DHAVE_STRDUP -DHAVE_STRLCPY -DHAVE_STRNDUP -DHAVE_STRTOF_L -DHAVE_USELOCALE -DHAVE_VASPRINTF -DHAVE_XLOCALE -DM_CORE_GB -DM_CORE_GBA -DUSE_PTHREADS -D_DARWIN_C_SOURCE -I$(SRCROOT)/../build/link/include/mgba -I$(SRCROOT)/../build/link/include/sameboy -DGB_DISABLE_REWIND -DGB_DISABLE_DEBUGGER -DGB_DISABLE_CHEATS -DGB_DISABLE_CHEAT_SEARCH"
+      - path: Resources
+      - path: ../web
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - framework: Cores/melondsds.xcframework
+        embed: true
+        link: false
+      - framework: Cores/mgba.xcframework
+        embed: true
+        link: false
+      - framework: Cores/sameboy.xcframework
+        embed: true
+        link: false
+      # (static: libmgba, SameBoy's core, melonDS's core for the link host – scripts/build-link.sh)
+      - framework: Link/souldewdeps.xcframework
+        embed: false
+        link: true
+      - sdk: CoreFoundation.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.souldew.mobile
+        PRODUCT_NAME: souldew
+        INFOPLIST_FILE: Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Resources/souldew.entitlements
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/souldew-Bridging-Header.h
+        HEADER_SEARCH_PATHS: $(SRCROOT)/../core
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        GCC_OPTIMIZATION_LEVEL: s
+        OTHER_CFLAGS: -Wno-shorten-64-to-32 -DSD_LINK
+        # (the cores and the link host's libraries are arm64 only – Apple silicon Macs and phones)
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        CLANG_CXX_LIBRARY: libc++
+  # StoreKit 2 (Store.swift) against the StoreKit configuration, in the app's own process – xcodebuild test
+  souldewTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+      - path: StoreKit/souldew.storekit
+        buildPhase: resources
+    dependencies:
+      - target: souldew
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.souldew.mobile.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  souldew:
+    build:
+      targets:
+        souldew: all
+        souldewTests: [test]
+    run:
+      config: Debug
+      # Run from Xcode: purchases in the Simulator come from this file (no App Store, no money)
+      storeKitConfiguration: StoreKit/souldew.storekit
+    test:
+      config: Debug
+      targets:
+        - souldewTests
+    archive:
+      config: Release

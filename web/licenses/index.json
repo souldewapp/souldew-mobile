@@ -1,0 +1,977 @@
+{
+  "components": [
+    {
+      "id": "souldew",
+      "name": "souldew",
+      "version": "mobile 1.0.0",
+      "what": "This app: the emulator shell, Nuzlocke/SoulLink tracker and its web interface",
+      "license": "GPL-3.0-or-later",
+      "copyright": [
+        "Copyright (C) 2026 souldew contributors"
+      ],
+      "url": "https://github.com/souldewapp/souldew-mobile",
+      "text": "GPL-3.0.txt",
+      "note": "Source code: https://github.com/souldewapp/souldew-mobile (app) and https://github.com/souldewapp/souldew (shared desktop code)."
+    },
+    {
+      "id": "melonds-ds",
+      "name": "melonDS DS",
+      "version": "1.4.0 (commit f394adb)",
+      "what": "Nintendo DS emulation core (libretro port of melonDS)",
+      "license": "GPL-3.0-or-later",
+      "copyright": [
+        "Copyright 2023 Jesse Talavera-Greenberg",
+        "Copyright 2024 Jesse Talavera",
+        "Copyright 2025 Jesse Talavera",
+        "Copyright 2026 Jesse Talavera",
+        "Copyright 2024 Bernardo Gomes Negri"
+      ],
+      "url": "https://github.com/JesseTG/melonds-ds",
+      "text": "GPL-3.0.txt"
+    },
+    {
+      "id": "melonds",
+      "name": "melonDS",
+      "version": "1.1 (JesseTG/melonDS fork, commit 16f127d)",
+      "what": "Nintendo DS emulation (inside melonDS DS, and the link host’s DS consoles for trades and battles on iOS; interpreter, no JIT on iOS)",
+      "license": "GPL-3.0-or-later",
+      "copyright": [
+        "Copyright 2016-2026 melonDS team",
+        "Copyright 2016-2026 melonDS team, RSDuck",
+        "Copyright 2020 PoroCYon"
+      ],
+      "url": "https://github.com/melonDS-emu/melonDS",
+      "text": "GPL-3.0.txt",
+      "note": "Built from the fork https://github.com/JesseTG/melonDS (branch jtg/fix-uninitialized-opengl) that melonDS DS 1.4.0 pins. iOS link host: the same commit as a library (melonDS’s core, no frontend, no OpenGL, no JIT) with souldew’s depth patch for Shared World (souldew-mobile/scripts/link/melonds-patch, GPL-3.0-or-later); corresponding source: melonDS commit 16f127d plus that patch."
+    },
+    {
+      "id": "teakra",
+      "name": "teakra",
+      "version": "as bundled in melonDS 16f127d",
+      "what": "DSi DSP (Teak) emulation (inside melonDS – also in the iOS link host)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2018 Weiyi Wang"
+      ],
+      "url": "https://github.com/wwylele/teakra",
+      "text": "MIT-teakra.txt"
+    },
+    {
+      "id": "blip-buf",
+      "name": "blip_buf",
+      "version": "1.1.0 (bundled in melonDS; on Android also in mGBA 0.10.5)",
+      "what": "Band-limited audio resampling (inside melonDS, and mGBA 0.10.5 on Android)",
+      "license": "LGPL-2.1-or-later",
+      "copyright": [
+        "Library Copyright (C) 2003-2009 Shay Green"
+      ],
+      "url": "http://www.slack.net/~ant/",
+      "text": "LGPL-2.1.txt"
+    },
+    {
+      "id": "fatfs",
+      "name": "FatFs",
+      "version": "R0.14b (bundled in melonDS)",
+      "what": "FAT file system for DSi NAND/SD images (inside melonDS)",
+      "license": "BSD-1-Clause (FatFs license)",
+      "copyright": [
+        "Copyright (C) 2021, ChaN, all right reserved."
+      ],
+      "url": "http://elm-chan.org/fsw/ff/",
+      "text": "BSD-FatFs.txt"
+    },
+    {
+      "id": "freebios",
+      "name": "FreeBIOS (DraStic BIOS replacement)",
+      "version": "as bundled in melonDS 16f127d",
+      "what": "Free replacement for the DS ARM7/ARM9 BIOS (inside melonDS)",
+      "license": "BSD-2-Clause",
+      "copyright": [
+        "Copyright (c) 2013, Gilead Kutnick"
+      ],
+      "url": "https://github.com/melonDS-emu/melonDS/tree/master/freebios",
+      "text": "BSD-FreeBIOS.txt"
+    },
+    {
+      "id": "xxhash",
+      "name": "xxHash",
+      "version": "0.8.3 (bundled in melonDS)",
+      "what": "Fast hashing (inside melonDS)",
+      "license": "BSD-2-Clause",
+      "copyright": [
+        "Copyright (C) 2012-2023 Yann Collet"
+      ],
+      "url": "https://github.com/Cyan4973/xxHash",
+      "text": "BSD-xxHash.txt"
+    },
+    {
+      "id": "sha1",
+      "name": "SHA-1 in C",
+      "version": "as bundled in melonDS 16f127d",
+      "what": "SHA-1 hashing (inside melonDS)",
+      "license": "Public domain",
+      "copyright": [
+        "By Steve Reid <steve@edmweb.com>"
+      ],
+      "url": "https://github.com/clibs/sha1",
+      "text": "PD-sha1.txt"
+    },
+    {
+      "id": "tiny-aes",
+      "name": "Tiny AES in C",
+      "version": "as bundled in melonDS 16f127d",
+      "what": "AES for DSi encryption (inside melonDS)",
+      "license": "Unlicense",
+      "copyright": [],
+      "url": "https://github.com/kokke/tiny-AES-c",
+      "text": "Unlicense.txt"
+    },
+    {
+      "id": "pcap-headers",
+      "name": "libpcap / WinPcap headers",
+      "version": "as bundled in melonDS 16f127d",
+      "what": "Packet-capture API headers for melonDS's direct-mode Wi-Fi (headers only; libpcap itself is not included)",
+      "license": "BSD-4-Clause-UC AND BSD-3-Clause",
+      "copyright": [
+        "Copyright (c) 1993, 1994, 1995, 1996, 1997 The Regents of the University of California. All rights reserved.",
+        "Copyright (c) 2002 - 2003 NetGroup, Politecnico di Torino (Italy) All rights reserved."
+      ],
+      "url": "https://www.tcpdump.org/",
+      "text": "BSD-pcap.txt",
+      "note": "This product includes software developed by the Computer Systems Engineering Group at Lawrence Berkeley Laboratory."
+    },
+    {
+      "id": "dolphin",
+      "name": "Dolphin (JIT code emitters)",
+      "version": "as bundled in melonDS 16f127d",
+      "what": "ARM64/x64 code emitters for melonDS's JIT – Android builds only (iOS runs the interpreter)",
+      "license": "GPL-2.0-or-later",
+      "copyright": [
+        "Copyright 2008 Dolphin Emulator Project",
+        "Copyright 2014-2017 Dolphin Emulator Project"
+      ],
+      "url": "https://github.com/dolphin-emu/dolphin",
+      "text": "GPL-2.0.txt",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "libslirp",
+      "name": "libslirp",
+      "version": "4.8.0 (JesseTG/libslirp-mirror, commit e61dbd4)",
+      "what": "User-mode TCP/IP stack for the DS Wi-Fi emulation (inside melonDS DS)",
+      "license": "BSD-3-Clause (and others, see text)",
+      "copyright": [
+        "Copyright (c) 1995,1996 Danny Gasparovski. All rights reserved.",
+        "Copyright (c) 1982, 1986, 1988, 1990, 1993 The Regents of the University of California",
+        "Copyright (c) 2003-2008 Fabrice Bellard"
+      ],
+      "url": "https://gitlab.freedesktop.org/slirp/libslirp",
+      "text": "BSD-libslirp.txt"
+    },
+    {
+      "id": "libretro-common",
+      "name": "libretro-common",
+      "version": "commit fa8a1b5 (melonDS DS); retro_inline.h bundled in SameBoy 1.0.5 (iOS); copy bundled in Gambatte 77f2567 (Android)",
+      "what": "File, string, threading and audio helpers (inside melonDS DS, SameBoy and Gambatte)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (C) 2010-2020 The RetroArch team",
+        "Copyright (C) 2010-2021 The RetroArch team",
+        "Copyright (C) 2010-2022 The RetroArch team",
+        "Copyright (C) 2010-2023 The RetroArch team",
+        "Copyright (C) 2010-2024 The RetroArch team",
+        "Copyright (C) 2010-2026 The RetroArch team",
+        "Copyright (C) 2022 The RetroArch team"
+      ],
+      "url": "https://github.com/libretro/libretro-common",
+      "text": "MIT-libretro-common.txt"
+    },
+    {
+      "id": "fmt",
+      "name": "{fmt}",
+      "version": "12.2.0",
+      "what": "String formatting (inside melonDS DS)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2012 - present, Victor Zverovich and {fmt} contributors"
+      ],
+      "url": "https://github.com/fmtlib/fmt",
+      "text": "MIT-fmt.txt"
+    },
+    {
+      "id": "glm",
+      "name": "OpenGL Mathematics (GLM)",
+      "version": "commit 6f14f47 (1.1.0 development)",
+      "what": "Vector/matrix math for the screen layouts (inside melonDS DS)",
+      "license": "MIT (or Happy Bunny License)",
+      "copyright": [
+        "Copyright (c) 2005 - G-Truc Creation"
+      ],
+      "url": "https://github.com/g-truc/glm",
+      "text": "MIT-glm.txt"
+    },
+    {
+      "id": "pntr",
+      "name": "pntr",
+      "version": "commit a47fe16",
+      "what": "2D drawing for the error screens (inside melonDS DS)",
+      "license": "Zlib",
+      "copyright": [
+        "Copyright (c) 2026 Rob Loach (@RobLoach, https://robloach.net)"
+      ],
+      "url": "https://github.com/robloach/pntr",
+      "text": "Zlib-pntr.txt"
+    },
+    {
+      "id": "stb",
+      "name": "stb_image, stb_image_write, stb_truetype",
+      "version": "stb_image 2.30, stb_image_write 1.16, stb_truetype 1.26 (bundled in pntr)",
+      "what": "PNG and TrueType decoding for the error screens (inside melonDS DS, via pntr)",
+      "license": "MIT OR Unlicense",
+      "copyright": [
+        "Copyright (c) 2017 Sean Barrett"
+      ],
+      "url": "https://github.com/nothings/stb",
+      "text": "MIT-stb.txt"
+    },
+    {
+      "id": "font8x8",
+      "name": "font8x8",
+      "version": "bundled in pntr",
+      "what": "8×8 bitmap font (inside melonDS DS, via pntr)",
+      "license": "Public domain",
+      "copyright": [
+        "Author: Daniel Hepper <daniel@hepper.net>",
+        "Marcel Sondaar; International Business Machines (public domain VGA fonts)"
+      ],
+      "url": "https://github.com/dhepper/font8x8",
+      "text": "PD-font8x8.txt"
+    },
+    {
+      "id": "span-lite",
+      "name": "span lite",
+      "version": "commit f63fe29 (0.11.0+)",
+      "what": "C++20-style span (header-only, inside melonDS DS)",
+      "license": "BSL-1.0",
+      "copyright": [
+        "Copyright 2018-2021 Martin Moene"
+      ],
+      "url": "https://github.com/martinmoene/span-lite",
+      "text": "BSL-1.0.txt"
+    },
+    {
+      "id": "yamc",
+      "name": "yamc",
+      "version": "commit 4e015a7",
+      "what": "Mutex/semaphore primitives (header-only, inside melonDS DS)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2017-2019 yohhoy"
+      ],
+      "url": "https://github.com/yohhoy/yamc",
+      "text": "MIT-yamc.txt"
+    },
+    {
+      "id": "date",
+      "name": "date",
+      "version": "3.0.5",
+      "what": "Date/time utilities (header-only, inside melonDS DS)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2015, 2016, 2017 Howard Hinnant",
+        "Copyright (c) 2016 Adrian Colomitchi",
+        "Copyright (c) 2017 Florian Dang",
+        "Copyright (c) 2017 Paul Thompson",
+        "Copyright (c) 2018, 2019 Tomasz Kamiński",
+        "Copyright (c) 2019 Jiangang Zhuang"
+      ],
+      "url": "https://github.com/HowardHinnant/date",
+      "text": "MIT-date.txt"
+    },
+    {
+      "id": "zlib",
+      "name": "zlib",
+      "version": "1.3.2",
+      "what": "Compression (inside melonDS DS)",
+      "license": "Zlib",
+      "copyright": [
+        "(C) 1995-2026 Jean-loup Gailly and Mark Adler"
+      ],
+      "url": "https://zlib.net/",
+      "text": "Zlib-zlib.txt"
+    },
+    {
+      "id": "open-sans",
+      "name": "Open Sans (font)",
+      "version": "as bundled in melonDS DS 1.4.0",
+      "what": "Font of melonDS DS's built-in error screens (embedded in the DS core)",
+      "license": "OFL-1.1",
+      "copyright": [
+        "Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)"
+      ],
+      "url": "https://github.com/googlefonts/opensans",
+      "text": "OFL-OpenSans.txt"
+    },
+    {
+      "id": "mgba",
+      "name": "mGBA",
+      "version": "commit d58ea8a (0.11 development, the souldew desktop’s)",
+      "what": "Game Boy Advance emulation: the libretro core that plays your GBA games, and libmgba in the link host (trades, battles, Game Boy link sessions)",
+      "license": "MPL-2.0",
+      "copyright": [
+        "Copyright (c) 2013-2025 Jeffrey Pfau",
+        "Copyright (c) 2016 taizou",
+        "COPYRIGHT (C) 1986 Gary S. Brown (CRC-32 tables)",
+        "MurmurHash3 by Austin Appleby (public domain)"
+      ],
+      "url": "https://github.com/mgba-emu/mgba",
+      "text": "MPL-2.0.txt",
+      "note": "Unmodified; source code at https://github.com/mgba-emu/mgba/tree/d58ea8a86f30598fbf3958585de3d33028535072 (built by souldew-mobile/scripts/build-cores.sh and scripts/build-link.sh).",
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "mgba-android",
+      "name": "mGBA",
+      "version": "0.10.5 (commit 26b7884)",
+      "what": "Game Boy Advance emulation core (libretro build)",
+      "license": "MPL-2.0",
+      "copyright": [
+        "Copyright (c) 2013-2022 Jeffrey Pfau",
+        "Copyright (c) 2016 taizou",
+        "COPYRIGHT (C) 1986 Gary S. Brown (CRC-32 tables)",
+        "MurmurHash3 by Austin Appleby (public domain)"
+      ],
+      "url": "https://github.com/mgba-emu/mgba",
+      "text": "MPL-2.0.txt",
+      "note": "Unmodified; source code at https://github.com/mgba-emu/mgba/tree/0.10.5",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "inih",
+      "name": "inih",
+      "version": "as bundled in mGBA (d58ea8a on iOS, 0.10.5 on Android)",
+      "what": "INI file parser (inside mGBA)",
+      "license": "BSD-3-Clause",
+      "copyright": [
+        "Copyright (c) 2009, Ben Hoyt",
+        "Copyright (C) 2009-2020, Ben Hoyt"
+      ],
+      "url": "https://github.com/benhoyt/inih",
+      "text": "BSD-inih.txt"
+    },
+    {
+      "id": "mgba-sfo",
+      "name": "vita-mksfoex / pspsdk mksfoex (in mGBA’s SFO writer)",
+      "version": "as bundled in mGBA d58ea8a",
+      "what": "Code mGBA’s src/util/sfo.c is based on (inside mGBA on iOS)",
+      "license": "MIT AND BSD-3-Clause",
+      "copyright": [
+        "Copyright (c) 2015 Sergi Granell",
+        "Copyright (c) 2015 Danielle Church",
+        "Copyright (c) 2005 adresd",
+        "Copyright (c) 2005 Marcus R. Brown",
+        "Copyright (c) 2005 James Forshaw",
+        "Copyright (c) 2005 John Kelley",
+        "Copyright (c) 2005 Jesper Svennevid"
+      ],
+      "url": "https://github.com/mgba-emu/mgba/blob/d58ea8a86f30598fbf3958585de3d33028535072/src/util/sfo.c",
+      "text": "MIT-BSD-sfo.txt",
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "sameboy",
+      "name": "SameBoy",
+      "version": "1.0.5 (commit ea667ad)",
+      "what": "Game Boy / Game Boy Color emulation: the libretro core that plays your Game Boy games, and the link host’s Game Boy consoles; with SameBoy’s own boot ROMs",
+      "license": "MIT (Expat)",
+      "copyright": [
+        "Copyright (c) 2015-2026 Lior Halphon"
+      ],
+      "url": "https://github.com/LIJI32/SameBoy",
+      "text": "MIT-sameboy.txt",
+      "note": "Unmodified; built only from SameBoy’s Core/, libretro/ and BootROMs/ directories (Expat License) – nothing from its iOS/ or HexFiend/ directories, which have other terms. The link host’s build replaces time() by a function of the session clock (souldew-mobile/scripts/build-link.sh). The boot ROMs’ hardware.inc is CC0-1.0.",
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "gambatte",
+      "name": "Gambatte (libretro)",
+      "version": "commit 77f2567",
+      "what": "Game Boy / Game Boy Color emulation core",
+      "license": "GPL-2.0-only",
+      "copyright": [
+        "Copyright (C) 2007 by Sindre Aamås",
+        "Copyright (C) 2007-2010 by Sindre Aamås",
+        "Copyright (C) 2008 by Sindre Aamås",
+        "Copyright (C) 2007 by sinamas <sinamas at users.sourceforge.net>",
+        "Copyright (C) 2008 by sinamas <sinamas at users.sourceforge.net>",
+        "Copyright (C) 2010 by sinamas <sinamas at users.sourceforge.net>"
+      ],
+      "url": "https://github.com/libretro/gambatte-libretro",
+      "text": "GPL-2.0.txt",
+      "note": "Built without libgambatte/libretro/cc_resampler.c (GPL-3.0, not compatible with Gambatte’s GPL-2.0-only): the sound goes through Gambatte’s own sinc resampler (blipper, MIT). The core’s fallback resampler is souldew’s own (scripts/cores/gambatte/resampler/, GPL-2.0-or-later). Corresponding source: gambatte-libretro commit 77f2567 plus souldew-mobile/scripts/cores/gambatte.",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "blipper",
+      "name": "blipper",
+      "version": "as bundled in Gambatte 77f2567",
+      "what": "Band-limited audio resampler (inside Gambatte)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (C) 2013 - Hans-Kristian Arntzen"
+      ],
+      "url": "https://github.com/libretro/gambatte-libretro",
+      "text": "MIT-blipper.txt",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "libretro-api",
+      "name": "libretro API header (libretro.h)",
+      "version": "as in souldew’s core host and the cores",
+      "what": "Interface between souldew's emulator host and the cores",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (C) 2010-2024 The RetroArch team",
+        "Copyright (C) 2010-2020 The RetroArch team"
+      ],
+      "url": "https://github.com/libretro/libretro-common",
+      "text": "MIT-libretro-api.txt"
+    },
+    {
+      "id": "upr-zx",
+      "name": "Universal Pokemon Randomizer ZX",
+      "version": "4.6.1",
+      "what": "The randomizer, compiled to JavaScript (web/rando/upr.js, upr-res.bin; blz.js is a port of its BLZ compressor)",
+      "license": "GPL-3.0-or-later",
+      "copyright": [
+        "Universal Pokemon Randomizer ZX by Ajarmar, with significant contributions from darkeye, cleartonic",
+        "Based on the Universal Pokemon Randomizer by Dabomstew",
+        "Contains code based on \"pk3DS\" and \"pkNX\", copyright (C) Kaphotics",
+        "Code based on \"Nintendo DS rom tool\", copyright (C) DevkitPro",
+        "Code derived from \"thenewpoketext\", copyright (C) loadingNOW",
+        "Code derived from \"PPTXT\", copyright (C) SCV?",
+        "Contains code based on \"poketools\", copyright (C) FireyFly",
+        "Contains code based on \"pokemon-x-y-icons\", copyright (C) CatTrinket",
+        "Contains code based on \"blz.c\", copyright (C) 2011 CUE",
+        "Code based on \"Switch Toolbox\", copyright (C) KillzXGaming"
+      ],
+      "url": "https://github.com/Ajarmar/universal-pokemon-randomizer-zx",
+      "text": "GPL-3.0.txt",
+      "note": "Modified for the browser (souldew bridge, patches listed in randomizer/prepare.mjs); corresponding source: UPR tag v4.6.1 plus souldew-mobile/randomizer."
+    },
+    {
+      "id": "dsdecmp",
+      "name": "DSDecmp (Java port)",
+      "version": "as bundled in UPR ZX 4.6.1",
+      "what": "DS LZ decompression (inside the randomizer)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2010 Nick Kraayenbrink"
+      ],
+      "url": "https://github.com/Barubary/dsdecmp",
+      "text": "MIT-DSDecmp.txt"
+    },
+    {
+      "id": "teavm",
+      "name": "TeaVM (runtime and class library)",
+      "version": "0.16.0",
+      "what": "Java-to-JavaScript compiler; its runtime and Java class library are part of upr.js",
+      "license": "Apache-2.0",
+      "copyright": [
+        "Copyright 2013 … Copyright 2026 Alexey Andreev (per-file notices)",
+        "Copyright ihromant, Jonathan Coates, konsoletyper and other TeaVM contributors (per-file notices)"
+      ],
+      "url": "https://github.com/konsoletyper/teavm",
+      "text": "Apache-2.0.txt",
+      "notice": "NOTICE-TeaVM.txt",
+      "note": "Includes code from Apache Harmony and Joda-Time (Apache-2.0), see NOTICE. teavm-core was rebuilt with one fix in the JS printer (randomizer/teavm-fix.mjs)."
+    },
+    {
+      "id": "jzlib",
+      "name": "JZlib",
+      "version": "1.1.3",
+      "what": "CRC-32 for java.util.zip in TeaVM's class library (inside upr.js)",
+      "license": "BSD-3-Clause",
+      "copyright": [
+        "Copyright (c) 2011 ymnk, JCraft,Inc. All rights reserved.",
+        "Based on zlib-1.1.3 by Jean-loup Gailly and Mark Adler"
+      ],
+      "url": "https://github.com/ymnk/jzlib",
+      "text": "BSD-jzlib.txt"
+    },
+    {
+      "id": "htm",
+      "name": "htm",
+      "version": "3.1.1 (htm/preact standalone build)",
+      "what": "JSX-like templates for the interface (web/vendor/htm-preact.mjs)",
+      "license": "Apache-2.0",
+      "copyright": [
+        "Copyright 2018 Google Inc."
+      ],
+      "url": "https://github.com/developit/htm",
+      "text": "Apache-2.0.txt"
+    },
+    {
+      "id": "preact",
+      "name": "Preact",
+      "version": "10.x (bundled in htm 3.1.1's standalone build)",
+      "what": "UI rendering (web/vendor/htm-preact.mjs)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2015-present Jason Miller"
+      ],
+      "url": "https://github.com/preactjs/preact",
+      "text": "MIT-preact.txt"
+    },
+    {
+      "id": "npm-mqtt",
+      "name": "MQTT.js",
+      "version": "5.16.1",
+      "what": "MQTT client for the encrypted fallback relay (web/vendor/mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2015-2016 MQTT.js contributors",
+        "Copyright 2011-2014 by Adam Rudd"
+      ],
+      "url": "https://github.com/mqttjs/MQTT.js",
+      "text": "MIT-mqtt.txt"
+    },
+    {
+      "id": "npm-mqtt-packet",
+      "name": "mqtt-packet",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "MQTT packet parser (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2014-2017 mqtt-packet contributors"
+      ],
+      "url": "https://github.com/mqttjs/mqtt-packet",
+      "text": "MIT-mqtt-packet.txt"
+    },
+    {
+      "id": "npm-bl",
+      "name": "bl (BufferList)",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Buffer collection (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2013-2019 bl contributors"
+      ],
+      "url": "https://github.com/rvagg/bl",
+      "text": "MIT-bl.txt"
+    },
+    {
+      "id": "npm-debug",
+      "name": "debug",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Debug logging (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2014-2017 TJ Holowaychuk <tj@vision-media.ca>",
+        "Copyright (c) 2018-2021 Josh Junon"
+      ],
+      "url": "https://github.com/debug-js/debug",
+      "text": "MIT-debug.txt"
+    },
+    {
+      "id": "npm-ms",
+      "name": "ms",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Time string parsing (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2020 Vercel, Inc."
+      ],
+      "url": "https://github.com/vercel/ms",
+      "text": "MIT-ms.txt"
+    },
+    {
+      "id": "npm-readable-stream",
+      "name": "readable-stream",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Node.js streams for the browser (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright Node.js contributors. All rights reserved.",
+        "Copyright Joyent, Inc. and other Node contributors. All rights reserved."
+      ],
+      "url": "https://github.com/nodejs/readable-stream",
+      "text": "MIT-readable-stream.txt"
+    },
+    {
+      "id": "npm-string_decoder",
+      "name": "string_decoder",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Node.js string_decoder (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright Node.js contributors. All rights reserved.",
+        "Copyright Joyent, Inc. and other Node contributors. All rights reserved."
+      ],
+      "url": "https://github.com/nodejs/string_decoder",
+      "text": "MIT-string_decoder.txt"
+    },
+    {
+      "id": "npm-safe-buffer",
+      "name": "safe-buffer",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Buffer helper (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) Feross Aboukhadijeh"
+      ],
+      "url": "https://github.com/feross/safe-buffer",
+      "text": "MIT-safe-buffer.txt"
+    },
+    {
+      "id": "npm-inherits",
+      "name": "inherits",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Prototype inheritance helper (inside mqtt.esm.js)",
+      "license": "ISC",
+      "copyright": [
+        "Copyright (c) Isaac Z. Schlueter"
+      ],
+      "url": "https://github.com/isaacs/inherits",
+      "text": "ISC-inherits.txt"
+    },
+    {
+      "id": "npm-process-nextick-args",
+      "name": "process-nextick-args",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "process.nextTick helper (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2015 Calvin Metcalf"
+      ],
+      "url": "https://github.com/calvinmetcalf/process-nextick-args",
+      "text": "MIT-process-nextick-args.txt"
+    },
+    {
+      "id": "npm-lru-cache",
+      "name": "lru-cache",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "LRU cache (inside mqtt.esm.js)",
+      "license": "ISC",
+      "copyright": [
+        "Copyright (c) 2010-2023 Isaac Z. Schlueter and Contributors"
+      ],
+      "url": "https://github.com/isaacs/node-lru-cache",
+      "text": "ISC-lru-cache.txt"
+    },
+    {
+      "id": "npm-rfdc",
+      "name": "rfdc",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Deep cloning (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright 2019 \"David Mark Clements <david.mark.clements@gmail.com>\""
+      ],
+      "url": "https://github.com/davidmarkclements/rfdc",
+      "text": "MIT-rfdc.txt"
+    },
+    {
+      "id": "npm-worker-timers",
+      "name": "worker-timers",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Timers in a Web Worker (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2026 Christoph Guttandin"
+      ],
+      "url": "https://github.com/chrisguttandin/worker-timers",
+      "text": "MIT-worker-timers.txt"
+    },
+    {
+      "id": "npm-worker-timers-broker",
+      "name": "worker-timers-broker",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Part of worker-timers (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2026 Christoph Guttandin"
+      ],
+      "url": "https://github.com/chrisguttandin/worker-timers-broker",
+      "text": "MIT-worker-timers-broker.txt"
+    },
+    {
+      "id": "npm-worker-timers-worker",
+      "name": "worker-timers-worker",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Part of worker-timers (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2026 Christoph Guttandin"
+      ],
+      "url": "https://github.com/chrisguttandin/worker-timers-worker",
+      "text": "MIT-worker-timers-worker.txt"
+    },
+    {
+      "id": "npm-broker-factory",
+      "name": "broker-factory",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Part of worker-timers (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2026 Christoph Guttandin"
+      ],
+      "url": "https://github.com/chrisguttandin/broker-factory",
+      "text": "MIT-broker-factory.txt"
+    },
+    {
+      "id": "npm-fast-unique-numbers",
+      "name": "fast-unique-numbers",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Part of worker-timers (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2026 Christoph Guttandin"
+      ],
+      "url": "https://github.com/chrisguttandin/fast-unique-numbers",
+      "text": "MIT-fast-unique-numbers.txt"
+    },
+    {
+      "id": "npm-babel-runtime",
+      "name": "@babel/runtime (regenerator-runtime)",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "Async helpers (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2014-present Sebastian McKenzie and other contributors",
+        "regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc."
+      ],
+      "url": "https://github.com/babel/babel",
+      "text": "MIT-babel-runtime.txt"
+    },
+    {
+      "id": "npm-ws",
+      "name": "ws (browser stub)",
+      "version": "as bundled in MQTT.js 5.16.1 (dist/mqtt.esm.js)",
+      "what": "WebSocket shim (inside mqtt.esm.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>",
+        "Copyright (c) 2013 Arnout Kazemier and contributors",
+        "Copyright (c) 2016 Luigi Pinca and contributors",
+        "COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER"
+      ],
+      "url": "https://github.com/websockets/ws",
+      "text": "MIT-ws.txt"
+    },
+    {
+      "id": "jspm-core",
+      "name": "@jspm/core (Node.js browser polyfills)",
+      "version": "2.x (as bundled in MQTT.js 5.16.1)",
+      "what": "Browser versions of Node.js modules – buffer (with ieee754 and base64-js), events, process, … (inside mqtt.esm.js)",
+      "license": "Apache-2.0 (polyfills: MIT, BSD-3-Clause, see text)",
+      "copyright": [
+        "Copyright 2018-2021 Guy Bedford",
+        "Copyright Joyent, Inc. and other Node contributors.",
+        "Copyright (c) Feross Aboukhadijeh, and other contributors.",
+        "ieee754. BSD-3-Clause License. Feross Aboukhadijeh"
+      ],
+      "url": "https://github.com/jspm/jspm-core",
+      "text": "LICENSE-jspm-core.txt"
+    },
+    {
+      "id": "trystero",
+      "name": "Trystero (Nostr strategy, release bundle)",
+      "version": "0.26.0",
+      "what": "Peer-to-peer connections between players (web/vendor/trystero-nostr.min.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2021 Dan Motzenbecker"
+      ],
+      "url": "https://github.com/dmotz/trystero",
+      "text": "MIT-trystero.txt"
+    },
+    {
+      "id": "noble-secp256k1",
+      "name": "noble-secp256k1",
+      "version": "3.2.0 (bundled in Trystero 0.26.0)",
+      "what": "Elliptic-curve signatures for Nostr (inside trystero-nostr.min.js)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) 2019 Paul Miller (https://paulmillr.com)"
+      ],
+      "url": "https://github.com/paulmillr/noble-secp256k1",
+      "text": "MIT-noble-secp256k1.txt"
+    },
+    {
+      "id": "three",
+      "name": "three.js",
+      "version": "r180 (core, module build and the RoomEnvironment addon)",
+      "what": "3D launch animation (web/vendor/three/)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright © 2010-2025 three.js authors"
+      ],
+      "url": "https://github.com/mrdoob/three.js",
+      "text": "MIT-three.txt",
+      "note": "three.js – 3D launch animation"
+    },
+    {
+      "id": "qrcodegen",
+      "name": "QR Code generator library (Project Nayuki)",
+      "version": "structure followed by web/shared/qr.mjs",
+      "what": "QR encoder structure (web/shared/qr.mjs, a reimplementation that follows it)",
+      "license": "MIT",
+      "copyright": [
+        "Copyright (c) Project Nayuki. (MIT License)"
+      ],
+      "url": "https://www.nayuki.io/page/qr-code-generator-library",
+      "text": "MIT-qrcodegen.txt"
+    },
+    {
+      "id": "ibm-plex",
+      "name": "IBM Plex Sans / IBM Plex Mono (fonts)",
+      "version": "as bundled (woff2 subsets)",
+      "what": "Interface fonts",
+      "license": "OFL-1.1",
+      "copyright": [
+        "Copyright © 2017 IBM Corp. with Reserved Font Name \"Plex\""
+      ],
+      "url": "https://github.com/IBM/plex",
+      "text": "OFL-IBMPlex.txt"
+    },
+    {
+      "id": "pixelify-sans",
+      "name": "Pixelify Sans (font)",
+      "version": "as bundled (woff2 subsets)",
+      "what": "Pixel display font",
+      "license": "OFL-1.1",
+      "copyright": [
+        "Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)"
+      ],
+      "url": "https://github.com/eifetx/Pixelify-Sans",
+      "text": "OFL-PixelifySans.txt"
+    },
+    {
+      "id": "silkscreen",
+      "name": "Silkscreen (font)",
+      "version": "as bundled (woff2 subset)",
+      "what": "Pixel label font",
+      "license": "OFL-1.1",
+      "copyright": [
+        "Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)"
+      ],
+      "url": "https://github.com/googlefonts/silkscreen",
+      "text": "OFL-Silkscreen.txt"
+    },
+    {
+      "id": "pixel-digits",
+      "name": "Pixel Digits (font)",
+      "version": "souldew (scripts/build-pixel-digits.mjs)",
+      "what": "Digits on Pixelify Sans's pixel grid; made by souldew",
+      "license": "GPL-3.0-or-later",
+      "copyright": [
+        "souldew"
+      ],
+      "url": "https://github.com/souldewapp/souldew/blob/main/scripts/build-pixel-digits.mjs",
+      "text": "GPL-3.0.txt"
+    },
+    {
+      "id": "pokeapi",
+      "name": "PokéAPI (data)",
+      "version": "CSV data of 2026-10-17 / 2026-11-12",
+      "what": "Pokémon names, types, moves and held items (web/shared/data/pokeapi.json, moves.json)",
+      "license": "BSD-3-Clause",
+      "copyright": [
+        "Copyright (c) © 2013–2023 Paul Hallett and PokéAPI contributors (https://github.com/PokeAPI/pokeapi#contributing). Pokémon and Pokémon character names are trademarks of Nintendo."
+      ],
+      "url": "https://github.com/PokeAPI/pokeapi",
+      "text": "BSD-PokeAPI.txt",
+      "note": "The game data itself is © Nintendo, Game Freak and The Pokémon Company."
+    },
+    {
+      "id": "pkhex",
+      "name": "PKHeX (data)",
+      "version": "resources as of 2026",
+      "what": "Gen 6/7 location names (locations_gen6/7.json) and the 3DS catch-rate tables (web/shared/live/catch3ds.mjs)",
+      "license": "GPL-3.0",
+      "copyright": [
+        "PKHeX by Kaphotics (kwsch) and contributors"
+      ],
+      "url": "https://github.com/kwsch/PKHeX",
+      "text": "GPL-3.0.txt"
+    }
+  ],
+  "texts": {
+    "Apache-2.0.txt": "Apache License 2.0",
+    "BSD-FatFs.txt": "FatFs – BSD-1-Clause (FatFs license)",
+    "BSD-FreeBIOS.txt": "FreeBIOS (DraStic BIOS replacement) – BSD-2-Clause",
+    "BSD-PokeAPI.txt": "PokéAPI (data) – BSD-3-Clause",
+    "BSD-inih.txt": "inih – BSD-3-Clause",
+    "BSD-jzlib.txt": "JZlib – BSD-3-Clause",
+    "BSD-libslirp.txt": "libslirp – BSD-3-Clause (and others, see text)",
+    "BSD-pcap.txt": "libpcap / WinPcap headers – BSD-4-Clause-UC AND BSD-3-Clause",
+    "BSD-xxHash.txt": "xxHash – BSD-2-Clause",
+    "BSL-1.0.txt": "Boost Software License 1.0",
+    "GPL-2.0.txt": "GNU General Public License v2.0",
+    "GPL-3.0.txt": "GNU General Public License v3.0",
+    "ISC-inherits.txt": "inherits – ISC",
+    "ISC-lru-cache.txt": "lru-cache – ISC",
+    "LGPL-2.1.txt": "GNU Lesser General Public License v2.1",
+    "LICENSE-jspm-core.txt": "@jspm/core (Node.js browser polyfills) – Apache-2.0 (polyfills: MIT, BSD-3-Clause, see text)",
+    "MIT-BSD-sfo.txt": "vita-mksfoex / pspsdk mksfoex – MIT AND BSD-3-Clause",
+    "MIT-DSDecmp.txt": "DSDecmp (Java port) – MIT",
+    "MIT-babel-runtime.txt": "@babel/runtime (regenerator-runtime) – MIT",
+    "MIT-bl.txt": "bl (BufferList) – MIT",
+    "MIT-blipper.txt": "blipper – MIT",
+    "MIT-broker-factory.txt": "broker-factory – MIT",
+    "MIT-date.txt": "date – MIT",
+    "MIT-debug.txt": "debug – MIT",
+    "MIT-fast-unique-numbers.txt": "fast-unique-numbers – MIT",
+    "MIT-fmt.txt": "{fmt} – MIT",
+    "MIT-glm.txt": "OpenGL Mathematics (GLM) – MIT (or Happy Bunny License)",
+    "MIT-libretro-api.txt": "libretro API header (libretro.h) – MIT",
+    "MIT-libretro-common.txt": "libretro-common – MIT",
+    "MIT-mqtt-packet.txt": "mqtt-packet – MIT",
+    "MIT-mqtt.txt": "MQTT.js – MIT",
+    "MIT-ms.txt": "ms – MIT",
+    "MIT-noble-secp256k1.txt": "noble-secp256k1 – MIT",
+    "MIT-preact.txt": "Preact – MIT",
+    "MIT-process-nextick-args.txt": "process-nextick-args – MIT",
+    "MIT-qrcodegen.txt": "QR Code generator library (Project Nayuki) – MIT",
+    "MIT-readable-stream.txt": "readable-stream – MIT",
+    "MIT-rfdc.txt": "rfdc – MIT",
+    "MIT-safe-buffer.txt": "safe-buffer – MIT",
+    "MIT-sameboy.txt": "SameBoy – MIT (Expat)",
+    "MIT-stb.txt": "stb_image, stb_image_write, stb_truetype – MIT OR Unlicense",
+    "MIT-string_decoder.txt": "string_decoder – MIT",
+    "MIT-teakra.txt": "teakra – MIT",
+    "MIT-three.txt": "three.js – MIT",
+    "MIT-trystero.txt": "Trystero (Nostr strategy, release bundle) – MIT",
+    "MIT-worker-timers-broker.txt": "worker-timers-broker – MIT",
+    "MIT-worker-timers-worker.txt": "worker-timers-worker – MIT",
+    "MIT-worker-timers.txt": "worker-timers – MIT",
+    "MIT-ws.txt": "ws (browser stub) – MIT",
+    "MIT-yamc.txt": "yamc – MIT",
+    "MPL-2.0.txt": "Mozilla Public License 2.0",
+    "NOTICE-TeaVM.txt": "TeaVM (runtime and class library) – NOTICE",
+    "OFL-IBMPlex.txt": "IBM Plex Sans / IBM Plex Mono (fonts) – OFL-1.1",
+    "OFL-OpenSans.txt": "Open Sans (font) – OFL-1.1",
+    "OFL-PixelifySans.txt": "Pixelify Sans (font) – OFL-1.1",
+    "OFL-Silkscreen.txt": "Silkscreen (font) – OFL-1.1",
+    "PD-font8x8.txt": "font8x8 – Public domain",
+    "PD-sha1.txt": "SHA-1 in C – Public domain",
+    "Unlicense.txt": "The Unlicense",
+    "Zlib-pntr.txt": "pntr – Zlib",
+    "Zlib-zlib.txt": "zlib – Zlib"
+  }
+}
